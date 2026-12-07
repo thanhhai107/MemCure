@@ -1,0 +1,11 @@
+name: amem
+mock: false
+params:
+  embedding_model: BAAI/bge-m3
+  embedding_base_url: https://stream-netmind.viettel.vn/aigw/ai/v1
+  # The memory model is the backbone model.
+  llm_enable_thinking: false
+  llm_max_output_tokens: 32768
+  llm_temperature: 0.0  # as the backbone (A-MEM default 0.7)
+  llm_timeout_seconds: 180
+  llm_max_retries: 8

@@ -1,0 +1,28 @@
+name: memcure
+mock: false
+params:
+  audit_budget: 64
+  attach_knn: 2
+  audit_batch_size: 8
+  max_attempts: 2
+  workers: 2
+  replay_budget: 8
+  max_probes_per_group: 3
+  embed_batch_size: 32
+  max_unit_chars: 3000
+  use_trace: true
+  use_communities: true
+  two_pass: true
+profiles:
+  memcure_write_stratified:
+    screening_seed: 0
+  memcure_replay_guard:
+    guard_replay_evidence: true
+  memcure_no_trace:
+    use_trace: false
+  memcure_no_communities:
+    use_communities: false
+  memcure_single_pass:
+    two_pass: false
+  memcure_no_verify:
+    replay_budget: 0

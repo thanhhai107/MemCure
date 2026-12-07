@@ -1,0 +1,17 @@
+# GPT-5.4 Nano, a candidate second LLM, through the Kaggle Model Proxy, with reasoning off, as the gateway Qwen runs.
+# It runs inside a Kaggle benchmark task, which sets MODEL_PROXY_API_KEY;
+# the account's quota is 10 USD a day. The memory backends follow the backbone model.
+name: openai_compatible
+mock: false
+params:
+  model: openai/gpt-5.4-nano-2026-03-17
+  api_key_env: MODEL_PROXY_API_KEY
+  base_url: https://mp-staging.kaggle.net/models/openapi
+  timeout_seconds: 300
+  # Retry transport only, before any agent tool executes; every attempt is traced.
+  max_retries: 8
+  max_output_tokens: 32768
+  seed: 2026
+  temperature: 0.0
+  top_p: 1.0
+  enable_thinking: false

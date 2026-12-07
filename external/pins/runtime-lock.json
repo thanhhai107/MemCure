@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "reference_platform_tested": "Windows x86_64",
+  "mem0": {
+    "repository": "https://github.com/mem0ai/mem0.git",
+    "pypi_package": "mem0ai",
+    "version": "2.1.0"
+  },
+  "amem": {
+    "repository": "https://github.com/agiresearch/A-mem.git",
+    "distribution": "agentic-memory",
+    "commit": "ceffb860f0712bbae97b184d440df62bc910ca8d"
+  },
+  "ehragent": {
+    "repository": "https://github.com/wshi83/EhrAgent",
+    "commit": "7dfcaf36c230d0b987a16aabe64b8d3024ccd8a6",
+    "files_sha256": {
+      "ehragent/prompts_eicu.py": "d53a9a2a8641e860cd5ac4e0baf8ddc536944b39d1005d62ff5d80af189b93ed",
+      "ehragent/prompts_mimic.py": "5b34b5e160be74c685f36a79000485be0f165bc3ce5961ff8ee4332fc05b26d2",
+      "tools/tabtools.py": "1904bc9b81003964b68caf90fa630b1ac8e84f7039f0a577840908f48a5d3109"
+    }
+  }
+}

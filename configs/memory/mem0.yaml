@@ -1,0 +1,14 @@
+name: mem0
+mock: false
+params:
+  embedding_model: BAAI/bge-m3
+  embedding_dim: 1024
+  embedding_base_url: https://stream-netmind.viettel.vn/aigw/ai/v1
+  infer: true  # fact extraction: one write stores zero or more records
+  embedding_timeout_seconds: 60
+  # The extraction model is the backbone model; otherwise Mem0 defaults.
+  llm_temperature: 0.0  # as the backbone (Mem0 default 0.1)
+  llm_top_p: 0.1
+  llm_max_output_tokens: 2000
+  llm_max_retries: 8
+  embedding_max_retries: 2

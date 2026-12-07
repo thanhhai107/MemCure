@@ -1,0 +1,6 @@
+# Auto-detect text files and always use LF in the working tree/repository
+* text=auto eol=lf
+
+# Windows-native scripts may keep CRLF if needed
+*.bat text eol=crlf
+*.cmd text eol=crlf

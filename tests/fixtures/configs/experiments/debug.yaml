@@ -1,0 +1,12 @@
+# Explicitly synthetic, offline episode. No LLM calls.
+debug: true
+agent: mock
+memory: mock
+backbone: mock
+benchmark: mock
+root_selection: {policy: none}
+seed: 0
+run:
+  save_trace: true
+  save_memory_snapshots: true
+  output_dir: outputs

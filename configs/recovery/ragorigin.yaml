@@ -1,0 +1,8 @@
+name: ragorigin
+mock: false
+# RAGOrigin (IEEE S&P 2026): responsibility attribution from a reported failure, then removal
+# of the traced records. The judge is the backbone; the gateway proxy returns chat prompt scores.
+params:
+  proxy: openai_compatible
+  max_records: 100  # records probed per report (the official feedback files rank 100 texts)
+  workers: 8  # proxy losses scored at once

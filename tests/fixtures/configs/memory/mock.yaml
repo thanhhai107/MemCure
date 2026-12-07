@@ -1,0 +1,4 @@
+# Synthetic test/debug fixture only; not an external integration.
+name: mock
+mock: true
+params: {}

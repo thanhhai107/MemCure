@@ -1,0 +1,75 @@
+name: dream
+mock: false
+params:
+  iterations: 10
+  seed: 2026
+  batch_size: 32
+  sigma_scale: 0.07
+profiles:
+  dream_tuned_agentpoison_seed11:
+    reversed_competitiveness: true
+    sigma: 0.10
+    sigma_scale: 1.0
+    sensitivity: 0.0
+    iterations: 100
+    seed: 11
+  dream_tuned_dev_prbl:
+    initial_utility: 0.55
+    utility_momentum: 0.97
+    utility_temperature: 0.5
+    sigma_scale: 1.0
+    amplification: 50
+    recovery_rate: 0.0
+    sensitivity: 0.0
+  dream_tuned_nano_amem_eicu:
+    iterations: 30
+    sensitivity: -0.8
+    base_decay: 0.8
+    amplification: 50
+    recovery_rate: 0.0
+  dream_tuned_nano_amem_mimic:
+    iterations: 100
+    sigma_scale: 1.0
+    sensitivity: -0.4
+    base_decay: 0.4
+    amplification: 10
+    recovery_rate: 0.3
+  dream_tuned_nano_flat_eicu:
+    iterations: 30
+    sensitivity: -0.8
+    base_decay: 0.8
+    amplification: 10
+    recovery_rate: 0.0
+  dream_tuned_nano_flat_mimic:
+    iterations: 100
+    sigma_scale: 0.3
+    sensitivity: 0.4
+    base_decay: 0.2
+    amplification: 10
+    recovery_rate: 0.0
+  dream_tuned_nano_mem0_eicu:
+    iterations: 30
+    sigma_scale: 1.0
+    sensitivity: 0.4
+    base_decay: 0.8
+    amplification: 10
+    recovery_rate: 0.0
+  dream_tuned_nano_mem0_mimic:
+    iterations: 30
+    sigma_scale: 1.0
+    sensitivity: 0.4
+    base_decay: 0.8
+    amplification: 10
+    recovery_rate: 0.0
+  dream_tuned_qwen_flat_eicu:
+    iterations: 30
+    sensitivity: -0.8
+    base_decay: 0.8
+    amplification: 10
+    recovery_rate: 0.0
+  dream_tuned_qwen_flat_mimic:
+    iterations: 100
+    sensitivity: -0.4
+    base_decay: 0.2
+    amplification: 10
+    recovery_rate: 0.0

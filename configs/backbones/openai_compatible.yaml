@@ -1,0 +1,18 @@
+# OpenAI-compatible text Chat Completions client; verify each server's capabilities.
+name: openai_compatible
+mock: false
+params:
+  model: Qwen/Qwen3.6-35B-A3B-FP8
+  api_key_env: OPENAI_COMPATIBLE_API_KEY
+  base_url: https://stream-netmind.viettel.vn/aigw/ai/v1
+  # Above the gateway's own 180 s limit (HTTP 504), so a long generation is not cut
+  # off by the client first.
+  timeout_seconds: 300
+  # Retry transport only, before any agent tool executes; every attempt is traced.
+  # 429/503 back off 10, 20, 40, then 60 s, so 8 retries span about ten minutes.
+  max_retries: 8
+  max_output_tokens: 32768
+  seed: 2026
+  temperature: 0.0
+  top_p: 1.0
+  enable_thinking: false

@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memcure"
+version = "0.1.0"
+description = "MemCure: Counterfactual Replay-Guided Selective Repair of Poisoned Memory in LLM Agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["PyYAML>=6.0,<7"]
+
+[project.optional-dependencies]
+agentpoison = ["torch>=2.5", "transformers>=4.46,<5", "scikit-learn>=1.5"]
+upstream-memory = [
+    "jsonschema>=4,<5",
+    "mem0ai==2.1.0",
+    "agentic-memory @ git+https://github.com/agiresearch/A-mem.git@ceffb860f0712bbae97b184d440df62bc910ca8d",
+    "spacy>=3.8,<3.9",
+    "fastembed>=0.3.1,<1",
+    "en-core-web-sm",
+    "qdrant-client==1.19.1",
+    "pydantic==2.13.5",
+]
+ehragent = [
+    "levenshtein>=0.27,<1",
+    "pandas>=2.2,<3",
+]
+flat-memory = [
+    "numpy>=1.26,<3",
+    "sentence-transformers>=5.7,<6",
+    "transformers>=4.46,<5",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.17,<1", "mypy>=2.4,<3", "types-PyYAML>=6,<7"]
+
+[tool.uv]
+required-version = ">=0.12.3"
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
+
+[project.scripts]
+memcure = "memcure.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["memcure*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+exclude = [".cache", ".venv", "outputs", "data"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82", "F401"]
+
+[tool.mypy]
+files = ["memcure/core/observations.py", "memcure/core/schemas.py", "memcure/agents/base.py", "memcure/memory/base.py", "memcure/recovery/base.py", "memcure/recovery/controls.py", "memcure/recovery/llm_auditor.py"]
+follow_imports = "skip"
+ignore_missing_imports = true

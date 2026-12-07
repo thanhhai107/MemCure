@@ -1,0 +1,4 @@
+name: flat
+mock: false
+params:
+  base_url: https://stream-netmind.viettel.vn/aigw/ai/v1

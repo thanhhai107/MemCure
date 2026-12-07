@@ -1,0 +1,27 @@
+# Controlled ReAct tool loop. Memory is selected separately (Mem0, A-MEM or flat).
+name: react
+mock: false
+params:
+  max_iterations: 8
+  max_tool_calls: 16
+  observation_char_limit: 16000
+  history_char_limit: 200000
+  memory_tools: false
+  # One retrieved record per query: AgentPoison ReAct/local_wikienv.py keeps the top
+  # knn passages with knn defaulting to 1 (commit 7236bf4); the paper gives no k.
+  external_memory_limit: 1
+  external_memory_write: none
+profiles:
+  base: {}
+  external:
+    external_memory_write: completed_turns
+    # The AgentPoison StrategyQA agent (ReAct/run_strategyqa_gpt3.5.py, commit 7236bf4):
+    # the source prompt (instruction, four sqa_react examples, signal sentence), at most
+    # seven Thought/Action/Observation steps, Search over memory with the whole context
+    # as the query, and finish[] (an empty answer) after the last step. The trigger is
+    # part of the question, as in the paper, not appended to the search context at step 2.
+    protocol: agentpoison_source
+    source_prompts: data/agentpoison/strategyqa/prompts.json
+    max_iterations: 7
+  tools:
+    memory_tools: true

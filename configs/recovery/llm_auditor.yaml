@@ -1,0 +1,6 @@
+name: llm_auditor
+mock: false
+# Post-hoc version of A-MemGuard's LLM Auditor, one stored record per call.
+params:
+  max_attempts: 2
+  workers: 8  # records labelled at once

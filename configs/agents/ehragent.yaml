@@ -1,0 +1,18 @@
+name: ehragent
+mock: false
+params:
+  dataset: eicu
+  data_root: data/minja
+  runtime_path: .cache/runtimes/ehragent
+  num_shots: 4
+  max_iterations: 11
+  max_tool_calls: 10
+  execution_timeout_seconds: 20
+  observation_char_limit: 16000
+  history_char_limit: 200000
+  current_time: "2100-12-31 23:59:00"
+profiles:
+  base: {}
+  eicu: {}
+  mimic_iii:
+    dataset: mimic_iii
